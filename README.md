@@ -24,9 +24,9 @@
    cp .env.example .env
    ```
    > 若希望沿用本地调试的短信记录、SIM 卡别名/手机号、时区和飞书应用绑定配置，可直接把本地 `data/cellhub.db` 与 `data/.secret` 拷贝到 NAS 的 `./data/`（不要拷贝 `data/dev_ssl/`，且务必先停掉本地旧实例，避免两个实例共用同一飞书 `App ID` 争抢长连接事件）。
-2. 启动容器（推荐直接拉取 GitHub Actions 编译好的多架构镜像，免去 NAS 本地编译；也可加 `--build` 本地构建）：
+2. 启动容器（推荐直接拉取 GitHub Actions 编译好的预构建镜像，免去 NAS 本地编译；也可加 `--build` 本地构建）：
    ```bash
-   # 直接使用预构建镜像（amd64 / arm64）
+   # 直接使用预构建镜像（linux/amd64）
    docker compose pull && docker compose up -d
 
    # 或者本地从源码构建（如需国内构建加速，可在 .env 中设置 PIP_INDEX_URL 和 NPM_REGISTRY）
