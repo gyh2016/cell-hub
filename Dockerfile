@@ -1,5 +1,5 @@
-# Stage 1: Build lightweight static frontend bundle
-FROM node:22-slim AS frontend-builder
+# Stage 1: Build lightweight static frontend bundle on native build host (platform-independent static assets)
+FROM --platform=$BUILDPLATFORM node:22-slim AS frontend-builder
 
 ARG NPM_REGISTRY=""
 
