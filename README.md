@@ -39,9 +39,9 @@
    ```
 4. **配置外部反向代理（HTTPS + WebSocket 转发）**：
    - 浏览器在非 `localhost` 环境下使用网页 VoLTE 电话麦克风强制要求 **HTTPS**，且实时状态/短信/语音依赖 **WebSocket**。
-   - 群晖 DSM 7.x 路径：**控制面板 → 登录门户 → 高级 → 反向代理服务器 → 新增**，将目标指向 `http://localhost:8000`，并务必切到 **「自定义标题」→ 新增 → WebSocket**（自动补齐 `Upgrade` 与 `Connection` 头）。
+   - 群晖 DSM 7.x 路径：**控制面板 → 登录门户 → 高级 → 反向代理服务器 → 新增**，将目标指向 `http://localhost:18420`，并务必切到 **「自定义标题」→ 新增 → WebSocket**（自动补齐 `Upgrade` 与 `Connection` 头）。
    - 自建 Nginx 建议为 `/ws/` 路径增加 `proxy_read_timeout 3600s;`。
-5. 浏览器访问 `http://<NAS_IP>:8000` 或配置好的 HTTPS 反向代理域名。
+5. 浏览器访问 `http://<NAS_IP>:18420` 或配置好的 HTTPS 反向代理域名（宿主机映射端口可通过 `.env` 中的 `CELLHUB_HOST_PORT` 自定义）。
 
 ---
 

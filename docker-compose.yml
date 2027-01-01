@@ -15,7 +15,7 @@ services:
     # USB device nodes after hot-plug or AT+CFUN=1,1 soft reboot are immediately visible inside container.
     privileged: true
     ports:
-      - "8000:8000"
+      - "${CELLHUB_HOST_PORT:-18420}:8000"
     volumes:
       - /dev/bus/usb:/dev/bus/usb
       - ./data:/app/data
