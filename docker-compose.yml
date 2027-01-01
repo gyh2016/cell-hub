@@ -1,0 +1,34 @@
+services:
+  cellhub:
+    image: ghcr.io/gyh2016/cell-hub:latest
+    container_name: cellhub
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Optional mirror overrides for faster builds on NAS (leave empty for default registries)
+        NPM_REGISTRY: ${NPM_REGISTRY:-}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    restart: unless-stopped
+    # Synology DSM 7.x without USB serial drivers:
+    # Mount /dev/bus/usb under `volumes` (NOT `devices`) with `privileged: true` so newly enumerated
+    # USB device nodes after hot-plug or AT+CFUN=1,1 soft reboot are immediately visible inside container.
+    privileged: true
+    ports:
+      - "8000:8000"
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./data:/app/data
+    environment:
+      # Leave empty to temporarily disable password login; set a password to re-enable authentication
+      - CELLHUB_PASSWORD=${CELLHUB_PASSWORD:-}
+      - CELLHUB_SECRET_KEY=${CELLHUB_SECRET_KEY:-}
+      - CELLHUB_DB_PATH=/app/data/cellhub.db
+      - CELLHUB_USB_VID=0x2C7C
+      - CELLHUB_USB_PID=0x0125
+      - CELLHUB_USB_INTF_AUDIO=1
+      - CELLHUB_USB_INTF_MAIN=2
+      - CELLHUB_USB_INTF_AUX=3
+      - CELLHUB_USB_SCAN_INTERVAL=3.0
+      - CELLHUB_POLL_INTERVAL=20.0
+      - CELLHUB_LOG_LEVEL=INFO

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellhub"
+version = "0.1.0"
+description = "CellHub - Dockerized Quectel EC20 4G Modem Web Management Portal over user-space libusb"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pyusb>=1.2.1",
+    "pydantic>=2.9.0",
+    "httpx>=0.27.0",
+    "lark-oapi>=1.4.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cellhub*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
